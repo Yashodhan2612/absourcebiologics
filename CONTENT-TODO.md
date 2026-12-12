@@ -138,15 +138,17 @@ fetch script if you need them back.
   application photography, add an `image` field to `solutions.ts` and prefer
   it in `SolutionMedia` (`src/components/ui/PackShot.tsx`).
 
-- **`src/content/clients.ts` is still an empty array, deliberately.** 58 logo
-  files downloaded, but the filenames do not reliably identify customers:
-  `rajhans.webp` is not Rajhans (it is an unrelated red emblem), and
-  `AZIMUT.webp` is Gruppo Azimut, an Italian asset manager, which is plainly
-  not a dairy customer. These look like leftover WordPress uploads. Publishing
-  them as customers would be a false claim on the page where ABsource is
-  asking to be trusted. **Ask the client for a confirmed logo set** and
-  populate the array then. Until then the wall renders nothing and the "300+
-  customers" caption carries the point on its own.
+- **Customer logos: the client's 47, published.** `src/content/clients.ts` now
+  lists the logos from the client's "Cutomer Logo.pdf" and the customers page
+  shows them as two moving rows, captioned "A selection of the dairies we
+  supply" (the figure stays "300+ customers", not forty-seven). The earlier set
+  scraped from the old site is NOT used and is still in
+  `public/assets/clients/` (58 files, unreliable, safe to delete). Open points:
+  two logos have no legible name (a blue cow mark and a Bengali-script leaf
+  mark) so their alt text says "Customer logo", and **the source images are
+  small rasters (228 to 960px wide)**, so the smaller ones look slightly soft;
+  vector or larger versions would sharpen them. Confirm the client is happy to
+  show ITC, Milma and the other large names publicly.
 
 - **`public/assets/facility/plant-02`** is a phone selfie of the team at an
   event. It is real, but it does not hold up at the sizes the design uses and
