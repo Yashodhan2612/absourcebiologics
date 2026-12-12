@@ -247,6 +247,82 @@
 }
 
 /* =========================================================================
+   Customer logo marquee (see components/sections/ClientWall.tsx)
+
+   Two rows of logo tiles moving in opposite directions. Each row holds the
+   list twice and moves each copy by exactly its own width, so the loop has no
+   seam. Pausing on hover or keyboard focus lets a reader take in a logo.
+
+   The animation sits inside prefers-reduced-motion: no-preference. Under
+   reduced motion the second copy is hidden, nothing moves, and the logos wrap
+   into a centred static grid: the same content, with no animation to disable.
+   ========================================================================= */
+
+.ab-marquee {
+  display: flex;
+  overflow: hidden;
+  /* Logos fade in and out at the edges rather than being cut off. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.ab-marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  gap: 1rem;
+  padding-right: 1rem;
+  margin: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ab-marquee-track {
+    animation: ab-marquee-scroll 90s linear infinite;
+  }
+
+  .ab-marquee-reverse {
+    animation-direction: reverse;
+  }
+
+  .ab-marquee:hover .ab-marquee-track,
+  .ab-marquee:focus-within .ab-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes ab-marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-marquee {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* The track is a flex item that normally refuses to shrink, which is what
+     lets it run off to one side. Here it has to fit its row and wrap. */
+  .ab-marquee-track {
+    flex: 1 1 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .ab-marquee-copy {
+    display: none;
+  }
+}
+
+/* =========================================================================
    Sticky header
 
    The single shadow permitted anywhere in the system, and only once scrolled
